@@ -17,7 +17,7 @@
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^14.4.10",
-		"astro": "^7.4.13",
+		"astro": "^7.4.14",
 		"destyle.css": "^4.0.1"
 	},
 	"devDependencies": {
