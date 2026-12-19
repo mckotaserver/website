@@ -8,7 +8,7 @@ Configure the connected Worker (`website`) in Settings → Build:
 | Setting | Value |
 | --- | --- |
 | Build command | `bash scripts/cloudflare-build.sh` |
-| Deploy command | `MISE_CONFIG_DIR="$PWD/scripts" MISE_SYSTEM_CONFIG_FILE="$PWD/scripts/mise-empty.toml" MISE_IGNORED_CONFIG_PATHS="$HOME/.tool-versions" $HOME/.local/bin/mise exec -- pnpm exec wrangler deploy` |
+| Deploy command | `MISE_CONFIG_DIR="$PWD/scripts" MISE_SYSTEM_CONFIG_FILE="$PWD/scripts/mise-empty.toml" MISE_IGNORED_CONFIG_PATHS="$HOME/.tool-versions" $HOME/.local/bin/mise exec -- pnpm exec cf deploy --prebuilt` |
 | Root directory | `/` |
 | Build variable | `SKIP_DEPENDENCY_INSTALL=1` |
 
@@ -35,11 +35,15 @@ the build image do not become additional lockfile requirements. The build image'
 `~/.tool-versions` is explicitly ignored as well; changing `MISE_CONFIG_DIR` alone
 does not prevent mise from reading that file.
 
-The connected Worker name must match `name` in `wrangler.jsonc`. Workers Builds
+The connected Worker name must match `worker.name` in `cloudflare.config.ts`. Workers Builds
 also needs a valid deployment API token configured in the dashboard.
 
-For non-production branch deployments with Worker Previews enabled, set the
-Preview command in the Previews Base tab to
-`MISE_CONFIG_DIR="$PWD/scripts" MISE_SYSTEM_CONFIG_FILE="$PWD/scripts/mise-empty.toml" MISE_IGNORED_CONFIG_PATHS="$HOME/.tool-versions" $HOME/.local/bin/mise exec -- pnpm exec wrangler preview`.
-The production Deploy command remains `wrangler deploy`. Using it as the Preview
-command fails the Worker name check before uploading the preview.
+For non-production branch deployments with Worker Previews enabled, configure the
+Previews Base tab with:
+
+- Build variable: `CLOUDFLARE_PREVIEW_BUILD=true` (in addition to `SKIP_DEPENDENCY_INSTALL=1`) so `@cloudflare/vite-plugin` emits Preview Build Output during the build step.
+- Preview command: `MISE_CONFIG_DIR="$PWD/scripts" MISE_SYSTEM_CONFIG_FILE="$PWD/scripts/mise-empty.toml" MISE_IGNORED_CONFIG_PATHS="$HOME/.tool-versions" $HOME/.local/bin/mise exec -- pnpm exec cf previews deploy --prebuilt`.
+
+The production Deploy command remains `cf deploy --prebuilt`. It does not create
+Worker Previews (and rejects Preview Build Output when `CLOUDFLARE_PREVIEW_BUILD=true`
+is set).
