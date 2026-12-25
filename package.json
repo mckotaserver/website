@@ -11,17 +11,18 @@
 		"build": "astro build",
 		"preview": "astro build && astro preview",
 		"astro": "astro",
-		"generate-types": "wrangler types",
-		"deploy": "astro build && wrangler deploy",
-		"cf-typegen": "wrangler types"
+		"generate-types": "cf workers types",
+		"deploy": "astro build && cf deploy --prebuilt",
+		"cf-typegen": "cf workers types"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^14.4.10",
+		"@astrojs/cloudflare": "^15.0.0",
 		"astro": "^7.5.2",
 		"destyle.css": "^4.0.1"
 	},
 	"devDependencies": {
+		"@cloudflare/vite-plugin": "^2.2.0",
 		"@types/node": "^26.6.12",
-		"wrangler": "^4.173.1"
+		"cf": "^1.2.0"
 	}
 }
