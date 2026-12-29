@@ -21,7 +21,7 @@
 		"destyle.css": "^4.0.1"
 	},
 	"devDependencies": {
-		"@cloudflare/vite-plugin": "^2.2.0",
+		"@cloudflare/vite-plugin": "^2.2.3",
 		"@types/node": "^26.6.12",
 		"cf": "^1.4.0"
 	}
